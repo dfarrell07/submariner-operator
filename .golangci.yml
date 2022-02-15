@@ -6,6 +6,7 @@ linters-settings:
       - opinionated
       - performance
       - style
+      - security
     disabled-checks:
       - ifElseChain
       - unnamedResult
@@ -72,7 +73,7 @@ linters:
     - goimports
     # - golint # Deprecated since v1.41.0
     # - gomnd # It doesn't seem useful in general to enforce constants for all numeric values
-    # - gomoddirectives # We don't want to forbid the 'replace' directive
+    - gomoddirectives # We don't want to forbid the 'replace' directive
     # - gomodguard # We don't block any modules
     # - goprintffuncname # This doesn't seem useful at all
     - gosec
