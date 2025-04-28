@@ -10,3 +10,10 @@ ignore:
   - vulnerability: CVE-2021-22570
     package:
       name: google.golang.org/protobuf
+
+
+  # TODO Is it possible to use a replace?
+  # https://github.com/submariner-io/shipyard/pull/1932#issuecomment-2830451046
+  - vulnerability: CVE-2025-32387
+    package:
+      name: helm.sh/helm/v3
