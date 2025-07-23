@@ -21,11 +21,18 @@ COPY bundle/manifests /manifests/
 COPY bundle/metadata /metadata/
 COPY bundle/tests/scorecard /tests/scorecard/
 
+ARG SOURCE_DATE_EPOCH
+
+LABEL cpe="cpe:/a:redhat:acm:2.14::el9"
 LABEL csv-version="0.21.0-rc0"
 LABEL description="submariner-operator-bundle"
+LABEL distribution-scope="public"
 LABEL maintainer="['multi-cluster-networking@redhat.com']"
 LABEL name="rhacm2/submariner-operator-bundle"
+LABEL release="v0.21.0-rc0"
 LABEL summary="submariner-operator-bundle"
+LABEL url="https://github.com/submariner-io/submariner-operator"
+LABEL vendor="Red Hat, Inc."
 LABEL version="v0.21.0-rc0"
 
 LABEL com.github.commit="25ca7d600c464d14bd60d0e92b414e5824c8a5ee"
@@ -43,3 +50,5 @@ LABEL io.openshift.expose-services=""
 LABEL io.openshift.non-scalable="true"
 LABEL io.openshift.tags="submariner,submariner-operator-bundle,rhel9"
 LABEL io.openshift.wants="submariner-operator"
+
+LABEL org.opencontainers.image.created=$SOURCE_DATE_EPOCH
