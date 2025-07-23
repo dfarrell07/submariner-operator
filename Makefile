@@ -193,6 +193,16 @@ $(KUSTOMIZE):
 
 kustomize: $(KUSTOMIZE)
 
+# TODO Set correctly
+FEATURE_DISCONNECTED ?= "false"
+FEATURE_FIPS_COMPLIANT ?= "false"
+FEATURE_PROXY_AWARE ?= "false"
+FEATURE_TLS_PROFILES ?= "false"
+FEATURE_TOKEN_AUTH_AWS ?= "false"
+FEATURE_TOKEN_AUTH_AZURE ?= "false"
+FEATURE_TOKEN_AUTH_GCP ?= "false"
+VALID_SUBSCRIPTION_ANNOTATION ?= '["alpha-0.21"]'
+
 # Generate kustomization.yaml for bundle
 kustomization: $(OPERATOR_SDK) $(KUSTOMIZE) is-semantic-version manifests
 	$(OPERATOR_SDK) generate kustomize manifests -q
@@ -202,7 +212,15 @@ kustomization: $(OPERATOR_SDK) $(KUSTOMIZE) is-semantic-version manifests
 	sed -e 's/$${REPLACES_OP}/$(REPLACES_OP)/g' -e 's/$${FROM_VERSION}/$(FROM_VERSION)/g' \
 		config/bundle/patches/submariner.csv.template.yaml > config/bundle/patches/submariner.csv.config.yaml
 	(cd config/bundle && \
-	$(KUSTOMIZE) edit add annotation createdAt:"$(shell date "+%Y-%m-%d %T")" -f)
+	$(KUSTOMIZE) edit add annotation createdAt:"$(shell date "+%Y-%m-%d %T")" -f) && \
+	(cd config/bundle && $(KUSTOMIZE) edit set annotation 'features.operators.openshift.io/disconnected:$(FEATURE_DISCONNECTED)')
+	(cd config/bundle && $(KUSTOMIZE) edit set annotation 'features.operators.openshift.io/fips-compliant:$(FEATURE_FIPS_COMPLIANT)')
+	(cd config/bundle && $(KUSTOMIZE) edit set annotation 'features.operators.openshift.io/proxy-aware:$(FEATURE_PROXY_AWARE)')
+	(cd config/bundle && $(KUSTOMIZE) edit set annotation 'features.operators.openshift.io/tls-profiles:$(FEATURE_TLS_PROFILES)')
+	(cd config/bundle && $(KUSTOMIZE) edit set annotation 'features.operators.openshift.io/token-auth-aws:$(FEATURE_TOKEN_AUTH_AWS)')
+	(cd config/bundle && $(KUSTOMIZE) edit set annotation 'features.operators.openshift.io/token-auth-azure:$(FEATURE_TOKEN_AUTH_AZURE)')
+	(cd config/bundle && $(KUSTOMIZE) edit set annotation 'features.operators.openshift.io/token-auth-gcp:$(FEATURE_TOKEN_AUTH_GCP)')
+	(cd config/bundle && $(KUSTOMIZE) edit set annotation 'operators.openshift.io/valid-subscription:$(VALID_SUBSCRIPTION_ANNOTATION)')
 
 # Generate bundle manifests and metadata, then validate generated files
 bundle: $(KUSTOMIZE) $(OPERATOR_SDK) kustomization
