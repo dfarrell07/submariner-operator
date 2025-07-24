@@ -212,7 +212,7 @@ kustomization: $(OPERATOR_SDK) $(KUSTOMIZE) is-semantic-version manifests
 	sed -e 's/$${REPLACES_OP}/$(REPLACES_OP)/g' -e 's/$${FROM_VERSION}/$(FROM_VERSION)/g' \
 		config/bundle/patches/submariner.csv.template.yaml > config/bundle/patches/submariner.csv.config.yaml
 	(cd config/bundle && \
-	$(KUSTOMIZE) edit add annotation createdAt:"$(shell date "+%Y-%m-%d %T")" -f) && \
+	$(KUSTOMIZE) edit add annotation createdAt:"$(shell date "+%Y-%m-%d %T")" -f)
 	(cd config/bundle && $(KUSTOMIZE) edit set annotation 'features.operators.openshift.io/disconnected:$(FEATURE_DISCONNECTED)')
 	(cd config/bundle && $(KUSTOMIZE) edit set annotation 'features.operators.openshift.io/fips-compliant:$(FEATURE_FIPS_COMPLIANT)')
 	(cd config/bundle && $(KUSTOMIZE) edit set annotation 'features.operators.openshift.io/proxy-aware:$(FEATURE_PROXY_AWARE)')
