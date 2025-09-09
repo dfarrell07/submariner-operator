@@ -33,8 +33,6 @@ spec:
     value: "true"
   - name: build-source-image
     value: "true"
-  - name: prefetch-input
-    value: "gomod"
   pipelineSpec:
     description: |
       This pipeline is ideal for building container images from a Containerfile while maintaining trust after pipeline customization.
