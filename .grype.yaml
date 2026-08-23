@@ -22,3 +22,27 @@ ignore:
   - package:
       name: github.com/docker/docker
       location: /tools/go.mod
+
+  # No fix available
+  - vulnerability: GO-2026-5064
+    package:
+      name: github.com/containerd/containerd
+      location: /tools/go.mod
+
+  # No fix available
+  - vulnerability: GO-2026-5338
+    package:
+      name: github.com/containerd/containerd
+      location: /tools/go.mod
+
+  # No fix available
+  - vulnerability: GO-2026-5622
+    package:
+      name: github.com/containerd/containerd
+      location: /tools/go.mod
+
+  # No fix available
+  - vulnerability: GO-2026-5932
+    package:
+      name: golang.org/x/crypto
+      location: /tools/go.mod
