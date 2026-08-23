@@ -10,10 +10,8 @@ ignore:
   - vulnerability: CVE-2021-22570
     package:
       name: google.golang.org/protobuf
-  # No fix available: v29.3.1 not in Go module proxy (Docker changed tagging
-  # to docker-v29.X.Y for v29+, breaking Go module compatibility).
+  # Fix requires docker/docker v28→v29 major upgrade, incompatible with this branch
   - vulnerability: GHSA-x744-4wpc-v9h2
-    fix-state: not-fixed
     package:
       name: github.com/docker/docker
   # No fix available for docker/docker
