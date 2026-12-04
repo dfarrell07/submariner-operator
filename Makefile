@@ -165,13 +165,16 @@ bin/%/submariner-operator: cmd/main.go $(GENERATED_YAMLS)
 
 ci: $(GENERATED_YAMLS) golangci-lint markdownlint unit build images
 
-# Operator CRDs
+# Operator CRDs. List-map keys without defaults are made required until
+# kubernetes/kubernetes#142927 is fixed; k8s.io/api v0.37 marks them optional.
 deploy/crds/submariner.io_servicediscoveries.yaml: ./api/v1alpha1/servicediscovery_types.go | $(CONTROLLER_GEN)
 	$(CONTROLLER_GEN) $(CRD_OPTIONS) paths="./..." output:crd:artifacts:config=deploy/crds
+	$(GO) run ./hack/require-list-map-keys deploy/crds/*.yaml
 	test -f $@
 
 deploy/crds/submariner.io_brokers.yaml deploy/crds/submariner.io_submariners.yaml: ./api/v1alpha1/submariner_types.go | $(CONTROLLER_GEN)
 	$(CONTROLLER_GEN) $(CRD_OPTIONS) paths="./..." output:crd:artifacts:config=deploy/crds
+	$(GO) run ./hack/require-list-map-keys deploy/crds/*.yaml
 	test -f $@
 
 # Generate manifests e.g. CRD etc.

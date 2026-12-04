@@ -428,6 +428,8 @@ spec:
                             type:
                               description: Type of DaemonSet condition.
                               type: string
+                          required:
+                          - type
                           type: object
                         type: array
                         x-kubernetes-list-map-keys:
@@ -770,6 +772,8 @@ spec:
                             type:
                               description: Type of DaemonSet condition.
                               type: string
+                          required:
+                          - type
                           type: object
                         type: array
                         x-kubernetes-list-map-keys:
@@ -1028,6 +1032,8 @@ spec:
                             type:
                               description: Type of DaemonSet condition.
                               type: string
+                          required:
+                          - type
                           type: object
                         type: array
                         x-kubernetes-list-map-keys:
