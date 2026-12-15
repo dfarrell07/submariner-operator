@@ -1,4 +1,0 @@
----
-- op: remove
-  path: /spec/replaces
-  value: submariner.v0.0.0
